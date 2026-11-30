@@ -50,7 +50,7 @@ let sortedItems = computed(() =>
 </script>
 
 <template>
-  <div class="container content mt-3">
+
     <div class="field has-addons">
         <div class="control is-expanded">
             <input @keydown.enter="add" v-model="newItem" class="input" type="text" placeholder="Find a repository">
@@ -76,7 +76,7 @@ let sortedItems = computed(() =>
     <ItemList :items="sortedItems" title="All Items"></ItemList>
     <ItemList :items="doneItems" title="Done Items"></ItemList>
     <ItemList :items="toDoItems" title="ToDo Items"></ItemList>
-  </div>
+
 </template>
 
 <style></style>

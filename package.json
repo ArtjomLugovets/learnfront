@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@vitejs/plugin-vue": "^6.0.9",
+    "axios": "^1.21.1",
     "bulma": "^1.0.4",
     "bun": "^1.4.4",
     "sass-embedded": "^1.104.1",
