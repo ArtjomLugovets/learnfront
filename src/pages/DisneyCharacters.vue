@@ -38,4 +38,10 @@ async function getCharacters(url) {
         <DisneyCharacterCard :character="character"></DisneyCharacterCard>
     </div>
 </div>
+
+<div class="is-flex is-justify-content-space-between">
+    <button class="button is-primary" @click="prev" :disabled="!info.previousPage">Previous</button>
+    <button class="button is-primary" @click="next" :disabled="!info.nextPage">Next</button>
+</div>
+
 </template>
