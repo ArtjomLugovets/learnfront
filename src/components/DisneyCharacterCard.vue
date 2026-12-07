@@ -18,23 +18,23 @@ defineProps(['character'])
                     <tbody>
                         <tr>
                             <th>Films</th>
-                            <td>{{character.films.length}}</td>
+                            <td>{{character.films.join(',\n') ? character.films.join(',\n') : 'None'}}</td>
                         </tr>
                         <tr>
                             <th>Short Films</th>
-                            <td>{{character.shortFilms.length}}</td>
+                            <td>{{character.shortFilms.join(', ') ? character.shortFilms.join(', ') : 'None'}}</td>
                         </tr>
                         <tr>
                             <th>TV Shows</th>
-                            <td>{{character.tvShows.length}}</td>
+                            <td>{{character.tvShows.join(', ') ? character.tvShows.join(', ') : 'None'}}</td>
                         </tr>
                         <tr>
                             <th>Video Games</th>
-                            <td>{{character.videoGames.length}}</td>
+                            <td>{{character.videoGames.join(', ') ? character.videoGames.join(', ') : 'None'}}</td>
                         </tr>
                         <tr>
                             <th>Park Attractions</th>
-                            <td>{{character.parkAttractions.length}}</td>
+                            <td>{{character.parkAttractions.join(', ') ? character.parkAttractions.join(', ') : 'None'}}</td>
                         </tr>
                         <tr>
                             <th>Allies</th>
