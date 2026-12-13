@@ -1,16 +1,10 @@
 <script setup>
 import DisneyCharacterCard from '../components/DisneyCharacterCard.vue';
 import axios from 'axios';
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 
 let characters = ref([]);
 let searchName = ref('');
-let filteredCharacters = computed(() => {
-    const lowerSearch = searchName.value.trim().toLowerCase();
-    return characters.value.filter(character =>
-        character.name.toLowerCase().includes(lowerSearch)
-    );
-});
 let error = ref('');
 let info = ref({
     count: 0,
@@ -27,6 +21,14 @@ async function next() {
 
 async function prev() {
     await getCharacters(info.value.previousPage);
+}
+
+async function search() {
+    if (searchName.value.trim() === '') {
+        await getCharacters('https://api.disneyapi.dev/character');
+    } else {
+        await getCharacters(`https://api.disneyapi.dev/character?name=${searchName.value}`);
+    }
 }
 
 async function getCharacters(url) {
@@ -52,20 +54,25 @@ async function getCharacters(url) {
         <button class="button is-primary" @click="next" :disabled="!info.nextPage">Next</button>
     </div>
 
-    <div class="field mt-4">
+    <form class="field mt-4" @submit.prevent="search">
         <label class="label">Search by Name</label>
-        <div class="control">
-            <input id="search" class="input" type="search" v-model="searchName" placeholder="Enter a character name">
+        <div class="field has-addons">
+            <div class="control">
+                <input id="search" class="input" type="search" v-model="searchName" placeholder="Enter a character name">
+            </div>
         </div>
-    </div>
+        <div class ="control mt-2">
+            <button class="button is-primary" type="submit">Search</button>
+        </div>
+    </form>
 
     <div class="columns is-multiline">
-        <div class="column is-one-quarter" v-for="character in filteredCharacters" :key="character._id">
+        <div class="column is-one-quarter" v-for="character in characters" :key="character._id">
             <DisneyCharacterCard :character="character"></DisneyCharacterCard>
         </div>
     </div>
 
-    <p v-if="filteredCharacters.length === 0" class="has-text-centered mt-4">No characters found.</p>
+    <p v-if="characters.length === 0" class="has-text-centered mt-4">No characters found.</p>
 
     <div class="is-flex is-justify-content-space-between">
         <button class="button is-primary" @click="prev" :disabled="!info.previousPage">Previous</button>
